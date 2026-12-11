@@ -1,6 +1,10 @@
 # Workflow Registry
 
-## 1. idea-clarification
+本清单登记已有 Workflow 及其 ID。字段定义、校验规则和状态迁移以 [Workflow Specification](workflow-specification.md) 为准；Mode 索引见 [Mode Registry](mode-registry.md)。Workflow ID 稳定不复用，Mode 与 Workflow 不要求一对一。
+
+## 1. CON-001 Idea Clarification
+
+- **Mode**: `MODE-CON`
 
 **目标**：把模糊想法转化为清晰、可验证的问题陈述。
 
@@ -23,7 +27,9 @@
 
 ---
 
-## 2. user-problem-research
+## 2. RES-001 User Problem Research
+
+- **Mode**: `MODE-RES`
 
 原名 `market-research`。
 
@@ -48,7 +54,9 @@
 
 ---
 
-## 3. mvp-definition
+## 3. DES-001 MVP Definition
+
+- **Mode**: `MODE-DES`
 
 原名 `product-definition`。
 
@@ -73,7 +81,9 @@
 
 ---
 
-## 4. architecture-design
+## 4. DES-002 Architecture Design
+
+- **Mode**: `MODE-DES`
 
 **目标**：把产品需求转化为可落地的系统结构和关键技术方案。
 
@@ -94,7 +104,9 @@
 
 ---
 
-## 5. task-execution
+## 5. DEL-001 Task Execution
+
+- **Mode**: `MODE-DEL`
 
 **目标**：按任务契约高质量完成具体工作。
 
@@ -116,7 +128,9 @@
 
 ---
 
-## 6. quality-review
+## 6. DEL-002 Quality Review
+
+- **Mode**: `MODE-DEL`
 
 **目标**：检查产出是否满足契约要求，并沉淀改进项。
 
@@ -137,7 +151,9 @@
 
 ---
 
-## 7. project-automation
+## 7. AUT-001 Project Automation
+
+- **Mode**: `MODE-AUT`
 
 **目标**：把重复工作固化为可复用流程或脚本。
 
@@ -160,7 +176,9 @@
 
 ---
 
-## 8. project-orchestration
+## 8. ORC-001 Project Orchestration
+
+- **Mode**: `MODE-ORC`
 
 **目标**：协调多阶段、多角色、多任务的项目推进。
 

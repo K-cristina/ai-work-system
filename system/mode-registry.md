@@ -1,113 +1,21 @@
 # Mode Registry
 
-## conversation
+本注册表是六种工作方式的索引。正式定义见 `system/modes/`；Workflow 字段与状态规则见 [Workflow Specification](workflow-specification.md)；已有流程清单见 [Workflow Registry](workflow-registry.md)。
 
-用于需求澄清、问题拆解和日常协作。
+## Registry
 
-**适用场景**
-- 想法还很模糊，需要先聊清楚。
-- 需要把隐性假设显性化。
-- 需要确认用户真实目标与约束。
+| Mode ID | Mode | Purpose | Typical triggers | Formal definition | Example Workflow IDs |
+| --- | --- | --- | --- | --- | --- |
+| `MODE-CON` | Conversation | 把模糊想法和隐性假设转化为可确认的问题陈述 | 想法未澄清；目标 / 用户 / 场景需对齐；进入研究前需确认边界 | [conversation.md](modes/conversation.md) | `CON-001` |
+| `MODE-RES` | Research | 收集可追溯证据，验证假设，输出结构化结论 | 已有问题陈述与假设；需验证用户问题；需对比方案 | [research.md](modes/research.md) | `RES-001` |
+| `MODE-DES` | Design | 把已验证需求转化为范围、方案、决策记录和验收标准 | 需求明确但路径不清；需定义 MVP 或架构；需记录关键决策 | [design.md](modes/design.md) | `DES-001`, `DES-002` |
+| `MODE-DEL` | Delegation | 把目标拆成可验收的任务契约，执行并交付 | 已有批准方案或任务契约；需明确责任与验收；需质量评审 | [delegation.md](modes/delegation.md) | `DEL-001`, `DEL-002` |
+| `MODE-AUT` | Automation | 把重复、稳定、规则明确的工作固化为可复用能力 | 同类任务重复且步骤稳定；人工易遗漏；已有模板或脚本 | [automation.md](modes/automation.md) | `AUT-001` |
+| `MODE-ORC` | Orchestration | 协调多个模式、角色与 Workflow，跟踪依赖、状态和风险 | 项目跨阶段；任务有依赖 / 并行；需要统一检查点 | [orchestration.md](modes/orchestration.md) | `ORC-001` |
 
-**工作方式**
-1. 先复述对问题的理解。
-2. 提出澄清问题，而不是直接给方案。
-3. 把共识写成明确的问题陈述。
-4. 输出下一步建议。
+## Naming and scope
 
-**对应技能**：`idea-clarification`
-
----
-
-## research
-
-用于信息收集、事实核验与方案对比。
-
-**适用场景**
-- 需要了解用户、场景或现有解决方案。
-- 需要验证某个假设是否成立。
-- 需要在多个选项之间做取舍。
-
-**工作方式**
-1. 明确研究问题和信息来源。
-2. 收集证据，区分事实、观点与推测。
-3. 对比选项并记录取舍理由。
-4. 输出结构化结论与待验证问题。
-
-**对应技能**：`user-problem-research`
-
----
-
-## design
-
-用于把需求转化为可执行的方案。
-
-**适用场景**
-- 需求已明确，但实现路径不清晰。
-- 需要设计产品结构、系统架构或交互流程。
-- 需要识别关键决策点。
-
-**工作方式**
-1. 回顾需求与约束。
-2. 提出多个候选方案。
-3. 评估复杂度、风险与可维护性。
-4. 选定方案并写出决策记录。
-
-**对应流程**：`architecture-design`
-
----
-
-## delegation
-
-用于把目标拆解为可独立执行的任务契约。
-
-**适用场景**
-- 一个人或一个角色无法完成全部工作。
-- 需要把任务交给其他人、团队或自动化工具。
-- 需要明确责任边界和验收标准。
-
-**工作方式**
-1. 定义任务目标与背景。
-2. 写清输入、输出、依赖和验收标准。
-3. 指定负责人和截止时间。
-4. 执行后按契约验收。
-
-**对应技能**：`task-execution`
-
----
-
-## automation
-
-用于把重复、稳定、规则明确的工作固化下来。
-
-**适用场景**
-- 任务高频重复且步骤固定。
-- 人工执行容易遗漏或不一致。
-- 已有可复用的脚本、模板或检查清单。
-
-**工作方式**
-1. 识别重复环节。
-2. 抽象输入、规则和输出。
-3. 固化为脚本、模板或检查清单。
-4. 保留失败记录，持续优化。
-
-**对应技能**：`project-automation`
-
----
-
-## orchestration
-
-用于协调多个模式、角色或任务，按依赖顺序推进整体目标。
-
-**适用场景**
-- 项目跨多个阶段和多个角色。
-- 任务之间存在依赖和并行关系。
-- 需要统一跟踪进度、风险和决策。
-
-**工作方式**
-1. 拆解阶段与任务依赖。
-2. 为每步指定模式和负责人。
-3. 设置检查点与同步机制。
-4. 汇总状态并推动下一步。
-
-**对应技能**：`project-orchestration`
+- Mode ID 为稳定标识：`MODE-CON` / `MODE-RES` / `MODE-DES` / `MODE-DEL` / `MODE-AUT` / `MODE-ORC`。
+- Workflow ID 使用前缀 `CON` / `RES` / `DES` / `DEL` / `AUT` / `ORC` 加三位序号，例如 `CON-001`。规则见 [Workflow Specification](workflow-specification.md#31-id-命名)。
+- 一个 Mode 可包含多个 Workflow；一个 Workflow 可有一个或多个 Skill；一个 Skill 可使用多个 Tool。不要求一对一映射。
+- 本注册表只登记工作方式和索引，不定义具体产品需求或技术方案。
