@@ -21,6 +21,9 @@ ai-work-system/
 │   │   └── orchestration.md
 │   ├── workflow-registry.md
 │   └── permission-policy.md
+├── workflows/
+│   ├── CON-001-idea-clarification.md
+│   └── RES-001-user-problem-research.md
 ├── .agents/
 │   └── skills/
 │       ├── idea-clarification/
@@ -50,6 +53,8 @@ ai-work-system/
 │   └── evaluation-report.md
 ├── evaluations/
 │   ├── test-cases/
+│   │   ├── CON-001/
+│   │   └── RES-001/
 │   └── reports/
 └── projects/
     └── math-visual-learning/
@@ -65,6 +70,6 @@ ai-work-system/
 1. 先读 `AGENTS.md` 和 `system/` 下的系统文档。
 2. 以 `system/workflow-specification.md` 为 Workflow 的唯一规范来源；用 `system/mode-registry.md` 选择工作方式，Formal 定义见 `system/modes/`。
 3. 用 `.agents/skills/` 中的技能执行标准化工作；Skill 与 Workflow 不强制一对一。
-4. 用 `templates/workflow-template.md` 创建 Workflow，其他模板统一记录格式。
-5. 在 `projects/` 中落地具体项目。
-6. 用 `evaluations/` 沉淀测试用例与评估报告。
+4. 用 `templates/workflow-template.md` 创建 Workflow；已实现的正式定义放在 `workflows/`，注册表见 `system/workflow-registry.md`。
+5. 在 `projects/` 中落地具体项目；Workflow 推荐路径需人工逐步批准，不自动执行。
+6. 用 `evaluations/test-cases/` 中的用例验证 Workflow，用 `evaluations/reports/` 沉淀评估报告。
